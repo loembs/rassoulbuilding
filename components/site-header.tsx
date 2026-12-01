@@ -53,9 +53,16 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
 
   const isTransparent = transparentOverHero && !scrolled && !menuOpen
 
-  function closeAll() {
+  function handleNavClick(href?: string) {
     setMenuOpen(false)
     setOpenGroup(null)
+    if (href) {
+      const normalizedCurrent = pathname.replace(/\/$/, "") || "/"
+      const normalizedTarget = href.replace(/\/$/, "") || "/"
+      if (normalizedCurrent === normalizedTarget) {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" })
+      }
+    }
   }
 
   return (
@@ -88,7 +95,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
       </div>
 
       <div className="container-main nav-bar-inner">
-        <Link className="brand-link" href="/" aria-label="Rassoul Building, Accueil" onClick={closeAll}>
+        <Link className="brand-link" href="/" aria-label="Rassoul Building, Accueil" onClick={() => handleNavClick("/")}>
           <span className="brand-logo-box">
             <Image
               src="/images/rassoul-logo-transparent.png"
@@ -120,7 +127,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
           <Link
             href="/visions-valeurs/"
             className={pathname.startsWith("/visions-valeurs") ? "is-active" : undefined}
-            onClick={closeAll}
+            onClick={() => handleNavClick("/visions-valeurs/")}
           >
             À propos
           </Link>
@@ -133,7 +140,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
                 key={group.id}
               >
                 <div className="nav-dropdown-trigger">
-                  <Link href={group.href} onClick={closeAll}>
+                  <Link href={group.href} onClick={() => handleNavClick(group.href)}>
                     {group.label}
                   </Link>
                   <button
@@ -148,7 +155,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
                 </div>
                 <div className="nav-dropdown-menu" id={group.id}>
                   {group.links.map((item) => (
-                    <Link href={item.href} key={item.href} onClick={closeAll}>
+                    <Link href={item.href} key={item.href} onClick={() => handleNavClick(item.href)}>
                       {item.label}
                     </Link>
                   ))}
@@ -160,7 +167,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
           <Link
             href="/realisations/"
             className={pathname.startsWith("/realisations") ? "is-active" : undefined}
-            onClick={closeAll}
+            onClick={() => handleNavClick("/realisations/")}
           >
             Réalisations
           </Link>
@@ -168,7 +175,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
           <Link
             href="/contact/"
             className="nav-cta-link"
-            onClick={closeAll}
+            onClick={() => handleNavClick("/contact/")}
           >
             Contact
           </Link>
