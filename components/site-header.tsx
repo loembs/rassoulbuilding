@@ -91,10 +91,10 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
         <Link className="brand-link" href="/" aria-label="Rassoul Building, Accueil" onClick={closeAll}>
           <span className="brand-logo-box">
             <Image
-              src="/images/rassoul-logo-new.png"
+              src="/images/rassoul-logo-transparent.png"
               alt="Rassoul Building"
-              width={1080}
-              height={1920}
+              width={227}
+              height={223}
               priority
               className="brand-logo-img"
             />

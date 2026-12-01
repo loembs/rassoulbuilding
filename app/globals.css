@@ -309,8 +309,8 @@ textarea {
 }
 
 .site-header.is-transparent {
-  background: linear-gradient(180deg, rgba(24, 14, 8, 0.62) 0%, rgba(24, 14, 8, 0.0) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(24, 14, 8, 0.56) 0%, rgba(24, 14, 8, 0.16) 62%, rgba(24, 14, 8, 0) 100%);
+  border-bottom: 0;
 }
 
 .site-header.is-solid {
@@ -321,14 +321,14 @@ textarea {
 }
 
 .top-bar {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 0;
   font-size: 12px;
   transition: background 240ms ease, border-color 240ms ease;
 }
 
 .site-header.is-solid .top-bar {
   background: var(--brown-deep);
-  border-bottom-color: rgba(223, 192, 122, 0.18);
+  border-bottom: 1px solid rgba(223, 192, 122, 0.18);
 }
 
 .top-bar-inner {
@@ -392,27 +392,21 @@ textarea {
 
 .brand-logo-box {
   position: relative;
-  width: 60px;
-  height: 54px;
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--white);
-  transition: box-shadow 220ms ease;
-}
-
-.site-header.is-transparent .brand-logo-box {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
 }
 
 .brand-logo-img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 96px !important;
-  height: auto !important;
-  max-width: none;
-  transform: translate(-50%, -50%);
+  width: auto !important;
+  height: 54px !important;
   object-fit: contain;
+  transition: filter 220ms ease;
+}
+
+.site-header.is-transparent .brand-logo-img {
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
 }
 
 .brand-wordmark {
