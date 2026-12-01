@@ -119,7 +119,7 @@ export function HomePage() {
         </section>
 
         {/* CONTACT & RENDEZ-VOUS */}
-        <section className="section-block section-offwhite" id="contact" aria-labelledby="contact-heading">
+        <section className="section-block section-offwhite contact-watermark-section" id="contact" aria-labelledby="contact-heading">
           <div className="container-main">
             <Reveal variant="rule">
               <div className="section-bar-head">

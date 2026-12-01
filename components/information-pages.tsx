@@ -123,7 +123,7 @@ export function ContactPage({ initialProgramme }: { initialProgramme?: string })
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Contact" }]}
       />
 
-      <section className="section-block section-offwhite">
+      <section className="section-block section-offwhite contact-watermark-section">
         <div className="container-main contact-split">
           <div>
             <p className="about-lead">Nos coordonnées à Dakar</p>

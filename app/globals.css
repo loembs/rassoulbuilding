@@ -2613,3 +2613,49 @@ textarea:focus-visible {
 .card-detail-cta:hover {
   color: var(--gold-dark);
 }
+
+/* ==========================================================================
+   Contact Section Architectural Watermark Background
+   ========================================================================== */
+
+.contact-watermark-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.contact-watermark-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/images/realisation-salon.png') center / cover no-repeat;
+  opacity: 0.16;
+  filter: grayscale(20%) sepia(18%) contrast(1.04);
+  pointer-events: none;
+}
+
+.contact-watermark-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    105deg,
+    rgba(247, 244, 239, 0.86) 0%,
+    rgba(247, 244, 239, 0.5) 55%,
+    rgba(247, 244, 239, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.contact-watermark-section > .container-main {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-watermark-section .inquiry-box {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 48px rgba(36, 22, 14, 0.08);
+}
