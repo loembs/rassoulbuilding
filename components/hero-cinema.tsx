@@ -2,32 +2,18 @@
 
 import Image from "next/image"
 import { useEffect, useState } from "react"
-import { ArrowDown, Pause, Play } from "lucide-react"
+import { ArrowDown } from "lucide-react"
 
 const heroScenes = [
   {
-    src: "/images/promotion.webp",
-    alt: "Architecture résidentielle contemporaine signée Rassoul Building au Sénégal",
-    caption: "Architecture contemporaine · Dakar",
-    motion: "kenburns-pan-right",
-  },
-  {
-    src: "/images/hero-syndic.png",
-    alt: "Résidences contemporaines en blanc, bois et marron profond signées Rassoul Building",
-    caption: "Résidences contemporaines · Dakar",
-    motion: "kenburns-zoom-up",
+    src: "/images/calacatta.webp",
+    alt: "Résidence Calacatta sur la VDN à Ouest Foire, Dakar",
+    motion: "kenburns-zoom-down",
   },
   {
     src: "/images/realisation-salon.png",
-    alt: "Grand salon en marbre veiné et claustra bois livré par Rassoul Building",
-    caption: "Finitions & marbre · Réalisation livrée",
+    alt: "Grand salon d’apparat en marbre et claustra bois livré par Rassoul Building",
     motion: "kenburns-pan-left",
-  },
-  {
-    src: "/images/calacatta.webp",
-    alt: "Résidence Calacatta sur la VDN à Ouest Foire, Dakar",
-    caption: "Résidence Calacatta · Ouest Foire VDN",
-    motion: "kenburns-zoom-down",
   },
 ] as const
 
@@ -35,16 +21,14 @@ const SCENE_DURATION_MS = 6500
 
 export function HeroCinema() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
   const [scrollOffset, setScrollOffset] = useState(0)
 
   useEffect(() => {
-    if (isPaused) return
     const timer = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % heroScenes.length)
     }, SCENE_DURATION_MS)
     return () => window.clearInterval(timer)
-  }, [isPaused])
+  }, [])
 
   useEffect(() => {
     let rafId = 0
@@ -75,7 +59,7 @@ export function HeroCinema() {
           return (
             <div
               key={scene.src}
-              className={`hero-cinema-slide${isActive ? " is-active" : ""}${isPaused ? " is-paused" : ""} ${scene.motion}`}
+              className={`hero-cinema-slide${isActive ? " is-active" : ""} ${scene.motion}`}
             >
               <Image
                 src={scene.src}
@@ -100,32 +84,6 @@ export function HeroCinema() {
             <br />
             pensé pour durer à Dakar.
           </h1>
-
-          <div className="hero-reel-bar hero-anim-4" aria-label="Séquence visuelle du hero">
-            <div className="hero-reel-progress-group">
-              {heroScenes.map((scene, index) => (
-                <button
-                  key={scene.src}
-                  type="button"
-                  className={`hero-reel-seg${index === activeIndex ? " is-active" : ""}${index < activeIndex ? " is-done" : ""}${isPaused ? " is-paused" : ""}`}
-                  aria-label={`Afficher la scène ${index + 1} : ${scene.caption}`}
-                  aria-pressed={index === activeIndex}
-                  onClick={() => setActiveIndex(index)}
-                >
-                  <span className="hero-reel-seg-fill" />
-                </button>
-              ))}
-            </div>
-            <span className="hero-reel-caption">{heroScenes[activeIndex].caption}</span>
-            <button
-              type="button"
-              className="hero-reel-toggle"
-              aria-label={isPaused ? "Reprendre l’animation vidéo" : "Mettre en pause l’animation vidéo"}
-              onClick={() => setIsPaused((prev) => !prev)}
-            >
-              {isPaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-            </button>
-          </div>
         </div>
 
         <div className="hero-right-controls hero-anim-4">
