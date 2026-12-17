@@ -14,9 +14,9 @@ const navGroups = [
     href: "/nos-projets/",
     id: "menu-projets",
     links: [
-      { label: "ONYX · Mermoz", href: "/nos-projets/onyx/" },
-      { label: "Calacatta · Ouest Foire VDN", href: "/nos-projets/calacatta/" },
-      { label: "Cité Rassoul VDN 3", href: "/nos-projets/cite-rassoul-vdn-3/" },
+      { label: "Résidence Calacatta · RASSOUL", href: "/nos-projets/calacatta/" },
+      { label: "Projet ONYX · Mermoz", href: "/nos-projets/onyx/" },
+      { label: "Cité RASSOUL VDN 3", href: "/nos-projets/cite-rassoul-vdn-3/" },
     ],
   },
   {

@@ -7,27 +7,43 @@ import { ProjectInquiryForm } from "@/components/project-inquiry-form"
 import { RealizationsGallery } from "@/components/realizations-gallery"
 import { Reveal } from "@/components/reveal"
 import { SiteLayout } from "@/components/site-layout"
-import { brandValues, getWhatsAppUrl, siteInfo } from "@/lib/site-content"
+import { ValuesShowcase } from "@/components/values-showcase"
+import { getWhatsAppUrl, historyProjects, siteInfo } from "@/lib/site-content"
 
 export function VisionPage() {
   return (
     <SiteLayout>
       <PageHero
         eyebrow="À propos"
-        title="Rassoul Building, depuis 2001 au Sénégal"
-        description="De la distribution de matériaux de construction à la promotion immobilière clés en main à Dakar."
-        image="/images/residence-detail.jpg"
-        imageAlt="Espace d’accueil ONYX by Rassoul"
+        title="RASSOUL Building, depuis 2001 au Sénégal"
+        description={siteInfo.tagline}
+        image="/images/realisation-salon.png"
+        imageAlt="Réalisation livrée par RASSOUL Building à Dakar"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "À propos" }]}
       />
+
+      <section className="section-block section-offwhite">
+        <div className="container-main">
+          <Reveal variant="rule">
+            <div className="section-bar-head">
+              <h2>Nos valeurs</h2>
+              <span className="section-bar-rule" aria-hidden="true" />
+            </div>
+          </Reveal>
+
+          <Reveal variant="up" delay={80}>
+            <ValuesShowcase />
+          </Reveal>
+        </div>
+      </section>
 
       <section className="section-block section-white">
         <div className="container-main detail-two-col">
           <Reveal variant="scale">
             <div className="detail-media">
               <Image
-                src="/images/residence-interior.jpg"
-                alt="Intérieur contemporain en bois noyer"
+                src="/images/realisation-cuisine.png"
+                alt="Finitions intérieures livrées par RASSOUL Building à Dakar"
                 fill
                 sizes="(max-width: 860px) 100vw, 48vw"
               />
@@ -36,19 +52,14 @@ export function VisionPage() {
 
           <Reveal variant="up" delay={120}>
             <div className="detail-copy">
-              <h2>Notre histoire & notre démarche</h2>
+              <h2>Présentation de nos activités</h2>
+              <p>{siteInfo.activityIntro}</p>
               <p>
-                Depuis nos débuts en 2001 dans la distribution de matériaux de construction, nous avons toujours placé la qualité des produits et la satisfaction du client au cœur de notre métier.
-              </p>
-              <p>
-                Au fil des années, nous avons développé notre activité de promotion immobilière afin de proposer des résidences clés en main à Dakar, en veillant à la cohérence de chaque détail : emplacement, architecture, finitions et gestion dans la durée.
-              </p>
-              <p>
-                Notre ambition est de contribuer durablement au paysage urbain sénégalais par des immeubles bien conçus, confortables et patrimoniaux.
+                Au fil des années, RASSOUL Building a réuni l’ensemble des compétences nécessaires pour concevoir et livrer des résidences clés en main à Dakar : emplacement, architecture, finitions soignées et gestion dans la durée.
               </p>
               <div style={{ marginTop: "24px" }}>
-                <Link className="btn-primary" href="/realisations/">
-                  Voir nos réalisations <ArrowRight size={15} aria-hidden="true" />
+                <Link className="btn-primary" href="/nos-activites/">
+                  Découvrir nos activités <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -56,26 +67,45 @@ export function VisionPage() {
         </div>
       </section>
 
-      <section className="section-block section-brown">
+      <section className="section-block section-offwhite">
         <div className="container-main">
           <Reveal variant="rule">
-            <div className="section-bar-head is-light">
-              <h2>Nos valeurs</h2>
+            <div className="section-bar-head">
+              <h2>Notre historique</h2>
               <span className="section-bar-rule" aria-hidden="true" />
             </div>
           </Reveal>
 
-          <div className="values-three-grid">
-            {brandValues.map((value, index) => (
-              <Reveal key={value.number} variant="up" delay={index * 110}>
-                <article className="value-box" style={{ height: "100%" }}>
-                  <span>{value.number}</span>
-                  <h3>{value.title}</h3>
-                  <p>{value.description}</p>
-                </article>
+          <div className="history-grid">
+            {historyProjects.map((item, index) => (
+              <Reveal key={item.id} variant="up" delay={index * 110}>
+                <Link href={item.href} className="history-card">
+                  <figure className="history-card-figure">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 33vw"
+                    />
+                  </figure>
+                  <div className="history-card-body">
+                    <span className="history-card-loc">{item.location}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.caption}</p>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="slogan-band" aria-label="Notre slogan">
+        <div className="container-main slogan-inner">
+          <Reveal variant="up">
+            <p className="slogan-quote">« {siteInfo.tagline} »</p>
+            <span className="slogan-brand">RASSOUL BUILDING · DAKAR</span>
+          </Reveal>
         </div>
       </section>
 

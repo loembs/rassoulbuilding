@@ -1,39 +1,44 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react"
-import { AboutShowcase } from "@/components/about-showcase"
+import { ChantierTimeline } from "@/components/chantier-timeline"
 import { HeroCinema } from "@/components/hero-cinema"
 import { ProjectCard } from "@/components/project-card"
 import { ProjectInquiryForm } from "@/components/project-inquiry-form"
-import { RealizationsGallery } from "@/components/realizations-gallery"
 import { Reveal } from "@/components/reveal"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { activities, projects, siteInfo } from "@/lib/site-content"
+import { ValuesShowcase } from "@/components/values-showcase"
+import { activities, historyProjects, projects, siteInfo } from "@/lib/site-content"
 
 export function HomePage() {
   return (
     <>
       <SiteHeader transparentOverHero />
       <main>
-        {/* FULL-BLEED CINEMATIC VIDEO-EFFECT HERO */}
+        {/* HERO CINÉMATOGRAPHIQUE */}
         <HeroCinema />
 
-        {/* QUI SOMMES-NOUS ? */}
-        <section className="section-block section-offwhite" id="qui-sommes-nous" aria-labelledby="about-heading">
+        {/* 1. NOS VALEURS */}
+        <section className="section-block section-offwhite" id="nos-valeurs" aria-labelledby="values-heading">
           <div className="container-main">
             <Reveal variant="rule">
               <div className="section-bar-head">
-                <h2 id="about-heading">Qui sommes-nous ?</h2>
+                <h2 id="values-heading">Nos valeurs</h2>
                 <span className="section-bar-rule" aria-hidden="true" />
+                <Link className="section-bar-link" href="/visions-valeurs/">
+                  Notre vision <ArrowRight size={14} aria-hidden="true" />
+                </Link>
               </div>
             </Reveal>
 
-            <AboutShowcase />
+            <Reveal variant="up" delay={80}>
+              <ValuesShowcase />
+            </Reveal>
           </div>
         </section>
 
-        {/* NOS PROJETS */}
+        {/* 2 & 3. NOS PROJETS (RÉSIDENCE CALACATTA RASSOUL · PROJET ONYX · CITÉ RASSOUL VDN 3) */}
         <section className="section-block section-white" id="projets" aria-labelledby="projects-heading">
           <div className="container-main">
             <Reveal variant="rule">
@@ -56,35 +61,23 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* NOS RÉALISATIONS & FINITIONS LIVRÉES */}
-        <section className="section-block section-offwhite" id="realisations" aria-labelledby="realizations-heading">
+        {/* 4. PRÉSENTATION DE NOS ACTIVITÉS */}
+        <section className="section-block section-offwhite" id="activites" aria-labelledby="activities-heading">
           <div className="container-main">
             <Reveal variant="rule">
               <div className="section-bar-head">
-                <h2 id="realizations-heading">Nos réalisations</h2>
-                <span className="section-bar-rule" aria-hidden="true" />
-                <Link className="section-bar-link" href="/realisations/">
-                  Toute la galerie <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal variant="up" delay={90}>
-              <RealizationsGallery compact />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* NOS EXPERTISES */}
-        <section className="section-block section-white" id="expertises" aria-labelledby="expertises-heading">
-          <div className="container-main">
-            <Reveal variant="rule">
-              <div className="section-bar-head">
-                <h2 id="expertises-heading">Nos expertises</h2>
+                <h2 id="activities-heading">Nos activités</h2>
                 <span className="section-bar-rule" aria-hidden="true" />
                 <Link className="section-bar-link" href="/nos-activites/">
                   Voir tous nos métiers <ArrowRight size={14} aria-hidden="true" />
                 </Link>
+              </div>
+            </Reveal>
+
+            <Reveal variant="up" delay={60}>
+              <div className="activities-statement">
+                <span className="about-year-mark" aria-hidden="true">2001</span>
+                <p className="about-lead">{siteInfo.activityIntro}</p>
               </div>
             </Reveal>
 
@@ -115,6 +108,65 @@ export function HomePage() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* 5. NOTRE HISTORIQUE (3 PHOTOS RÉELLES, SANS IMAGES 3D) */}
+        <section className="section-block section-white" id="historique" aria-labelledby="history-heading">
+          <div className="container-main">
+            <Reveal variant="rule">
+              <div className="section-bar-head">
+                <h2 id="history-heading">Notre historique</h2>
+                <span className="section-bar-rule" aria-hidden="true" />
+                <Link className="section-bar-link" href="/realisations/">
+                  Voir nos réalisations <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </Reveal>
+
+            <div className="history-grid">
+              {historyProjects.map((item, index) => (
+                <Reveal key={item.id} variant="up" delay={index * 110}>
+                  <Link href={item.href} className="history-card">
+                    <figure className="history-card-figure">
+                      <Image
+                        src={item.image}
+                        alt={item.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 33vw"
+                      />
+                    </figure>
+                    <div className="history-card-body">
+                      <span className="history-card-loc">{item.location}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.caption}</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="chantier-subsection">
+              <Reveal variant="rule">
+                <div className="section-bar-head" style={{ marginBottom: "28px" }}>
+                  <h3 className="subsection-title">Du terrain aux finitions · Suivi de chantier</h3>
+                  <span className="section-bar-rule" aria-hidden="true" />
+                </div>
+              </Reveal>
+              <Reveal variant="up" delay={80}>
+                <ChantierTimeline />
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. NOTRE SLOGAN */}
+        <section className="slogan-band" id="slogan" aria-label="Notre slogan">
+          <div className="container-main slogan-inner">
+            <Reveal variant="up">
+              <p className="slogan-quote">« {siteInfo.tagline} »</p>
+              <span className="slogan-brand">RASSOUL BUILDING · DAKAR</span>
+            </Reveal>
           </div>
         </section>
 

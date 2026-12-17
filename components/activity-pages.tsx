@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
-import { activities, type Activity } from "@/lib/site-content"
+import { activities, siteInfo, type Activity } from "@/lib/site-content"
 import { ContactBand } from "@/components/contact-band"
 import { PageHero } from "@/components/page-hero"
 import { Reveal } from "@/components/reveal"
@@ -13,9 +13,9 @@ export function ActivitiesPage() {
       <PageHero
         eyebrow="Nos expertises"
         title="Nos métiers immobiliers au Sénégal"
-        description="De la promotion immobilière au syndic de copropriété, un accompagnement intégré pour concevoir, bâtir et valoriser votre patrimoine à Dakar."
+        description={siteInfo.activityIntro}
         image="/images/realisation-salon.png"
-        imageAlt="Intérieur en marbre et bois livré par Rassoul Building"
+        imageAlt="Intérieur en marbre et bois livré par RASSOUL Building"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Expertises" }]}
       />
 

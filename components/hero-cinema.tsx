@@ -89,8 +89,8 @@ export function HeroCinema() {
         <div className="hero-right-controls hero-anim-4">
           <a
             className="hero-scroll-pill"
-            href="#qui-sommes-nous"
-            aria-label="Découvrir Rassoul Building"
+            href="#nos-valeurs"
+            aria-label="Découvrir RASSOUL Building"
           >
             <ArrowDown size={20} aria-hidden="true" />
           </a>

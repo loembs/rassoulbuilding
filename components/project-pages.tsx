@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, MapPin } from "lucide-react"
 import { getWhatsAppUrl, projects, type Project } from "@/lib/site-content"
+import { ChantierTimeline } from "@/components/chantier-timeline"
 import { ContactBand } from "@/components/contact-band"
 import { PageHero } from "@/components/page-hero"
 import { ProjectCard } from "@/components/project-card"
@@ -14,9 +15,9 @@ export function ProjectsPage() {
       <PageHero
         eyebrow="Nos programmes"
         title="Nos projets immobiliers à Dakar"
-        description="Découvrez les résidences imaginées et réalisées par Rassoul Building à Mermoz, Ouest Foire VDN et VDN 3."
-        image="/images/onyx-residence.webp"
-        imageAlt="Résidence ONYX by Rassoul à Mermoz, Dakar"
+        description="Découvrez les résidences imaginées et réalisées par RASSOUL Building à Mermoz, Ouest Foire VDN et VDN 3."
+        image="/images/onyx/onyx-int-6.jpg"
+        imageAlt="Grand séjour lumineux du Projet ONYX par RASSOUL à Mermoz, Dakar"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Projets" }]}
       />
 
@@ -95,13 +96,25 @@ export function ProjectDetailPage({ project }: { project: Project }) {
           </Reveal>
 
           <Reveal variant="scale" delay={140}>
-            <div className="detail-media">
-              <Image
-                src={project.image}
-                alt={project.imageAlt}
-                fill
-                sizes="(max-width: 860px) 100vw, 48vw"
-              />
+            <div className="project-detail-media-stack">
+              <div className="detail-media">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                />
+              </div>
+              {"presentationImage" in project && (
+                <div className="project-presentation-media">
+                  <Image
+                    src={project.presentationImage}
+                    alt={project.presentationImageAlt}
+                    fill
+                    sizes="(max-width: 860px) 100vw, 48vw"
+                  />
+                </div>
+              )}
             </div>
           </Reveal>
         </div>
@@ -133,6 +146,22 @@ export function ProjectDetailPage({ project }: { project: Project }) {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {project.slug === "onyx" && (
+        <section className="section-block section-white">
+          <div className="container-main">
+            <Reveal variant="rule">
+              <div className="section-bar-head">
+                <h2>Suivi de chantier · Du terrain aux finitions</h2>
+                <span className="section-bar-rule" aria-hidden="true" />
+              </div>
+            </Reveal>
+            <Reveal variant="up" delay={80}>
+              <ChantierTimeline />
+            </Reveal>
           </div>
         </section>
       )}
