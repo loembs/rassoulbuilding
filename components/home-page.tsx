@@ -196,7 +196,11 @@ export function HomePage() {
                     <span className="contact-info-icon"><Phone size={16} aria-hidden="true" /></span>
                     <div>
                       <strong>Téléphone</strong>
-                      <p><a href={siteInfo.phonePrimaryHref}>{siteInfo.phonePrimary}</a></p>
+                      <p>
+                        <a href={siteInfo.phonePrimaryHref}>{siteInfo.phonePrimary}</a>
+                        <br />
+                        <a href={siteInfo.phoneSecondaryHref}>{siteInfo.phoneSecondary}</a>
+                      </p>
                     </div>
                   </div>
 
