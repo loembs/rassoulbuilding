@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, MapPin } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { getWhatsAppUrl, projects, type Project } from "@/lib/site-content"
 import { ChantierTimeline } from "@/components/chantier-timeline"
 import { ContactBand } from "@/components/contact-band"
@@ -70,14 +70,18 @@ export function ProjectDetailPage({ project }: { project: Project }) {
                 <p key={paragraph}>{paragraph}</p>
               ))}
 
-              <div className="detail-facts-row">
-                {project.facts.map((fact) => (
-                  <span className="detail-fact-chip" key={fact}>
-                    <MapPin aria-hidden="true" />
-                    {fact}
-                  </span>
+              <dl className="project-specs-matrix">
+                <div className="project-spec-cell">
+                  <dt>Localisation</dt>
+                  <dd>{project.location}</dd>
+                </div>
+                {project.highlights.map((item) => (
+                  <div className="project-spec-cell" key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
                 ))}
-              </div>
+              </dl>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                 <Link className="btn-primary" href={`/contact/?programme=${project.slug}`}>

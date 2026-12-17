@@ -76,7 +76,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               <Phone size={13} aria-hidden="true" />
               {siteInfo.phonePrimary}
             </a>
-            <a href={siteInfo.phoneSecondaryHref}>
+            <a href={siteInfo.phoneSecondaryHref} className="top-bar-phone-secondary">
               {siteInfo.phoneSecondary}
             </a>
             <a href={`mailto:${siteInfo.email}`}>
