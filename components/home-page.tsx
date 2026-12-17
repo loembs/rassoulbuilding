@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react"
 import { ChantierTimeline } from "@/components/chantier-timeline"
 import { HeroCinema } from "@/components/hero-cinema"
 import { ProjectCard } from "@/components/project-card"
@@ -75,9 +75,15 @@ export function HomePage() {
             </Reveal>
 
             <Reveal variant="up" delay={60}>
-              <div className="activities-statement">
-                <span className="about-year-mark" aria-hidden="true">2001</span>
-                <p className="about-lead">{siteInfo.activityIntro}</p>
+              <div className="activities-heritage">
+                <div className="activities-heritage-year" aria-hidden="true">
+                  <span className="activities-heritage-label">Depuis</span>
+                  <span className="activities-heritage-num">2001</span>
+                </div>
+                <span className="activities-heritage-divider" aria-hidden="true" />
+                <p className="activities-heritage-text">
+                  Nos activités ont débuté en <strong>2001</strong> dans la distribution de matériel de construction à <strong>la promotion immobilière</strong>.
+                </p>
               </div>
             </Reveal>
 
@@ -86,8 +92,7 @@ export function HomePage() {
                 <Reveal key={activity.slug} variant="up" delay={index * 95}>
                   <Link
                     href={`/nos-activites/${activity.slug}/`}
-                    className="expertise-card"
-                    style={{ height: "100%" }}
+                    className="expertise-card expertise-card-minimal"
                   >
                     <div className="expertise-card-img">
                       <Image
@@ -97,11 +102,10 @@ export function HomePage() {
                         sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 25vw"
                       />
                     </div>
-                    <div className="expertise-card-body">
+                    <div className="minimal-card-bar">
                       <h3>{activity.shortTitle}</h3>
-                      <p>{activity.teaser}</p>
-                      <span className="expertise-card-more">
-                        Découvrir <ArrowRight size={13} aria-hidden="true" />
+                      <span className="minimal-card-arrow" aria-hidden="true">
+                        <ArrowUpRight size={16} />
                       </span>
                     </div>
                   </Link>
@@ -136,10 +140,11 @@ export function HomePage() {
                         sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 33vw"
                       />
                     </figure>
-                    <div className="history-card-body">
-                      <span className="history-card-loc">{item.location}</span>
+                    <div className="minimal-card-bar">
                       <h3>{item.title}</h3>
-                      <p>{item.caption}</p>
+                      <span className="minimal-card-arrow" aria-hidden="true">
+                        <ArrowUpRight size={16} />
+                      </span>
                     </div>
                   </Link>
                 </Reveal>

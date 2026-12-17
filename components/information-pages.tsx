@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Clock3, Mail, MapPin, Phone } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Clock3, Mail, MapPin, Phone } from "lucide-react"
 import { ContactBand } from "@/components/contact-band"
 import { PageHero } from "@/components/page-hero"
 import { ProjectInquiryForm } from "@/components/project-inquiry-form"
@@ -88,10 +88,11 @@ export function VisionPage() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 33vw"
                     />
                   </figure>
-                  <div className="history-card-body">
-                    <span className="history-card-loc">{item.location}</span>
+                  <div className="minimal-card-bar">
                     <h3>{item.title}</h3>
-                    <p>{item.caption}</p>
+                    <span className="minimal-card-arrow" aria-hidden="true">
+                      <ArrowUpRight size={16} />
+                    </span>
                   </div>
                 </Link>
               </Reveal>

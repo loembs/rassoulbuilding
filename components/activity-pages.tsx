@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { activities, siteInfo, type Activity } from "@/lib/site-content"
 import { ContactBand } from "@/components/contact-band"
 import { PageHero } from "@/components/page-hero"
@@ -32,9 +32,8 @@ export function ActivitiesPage() {
             {activities.map((activity, index) => (
               <Reveal key={activity.slug} variant="up" delay={index * 100}>
                 <Link
-                  className="expertise-card"
+                  className="expertise-card expertise-card-minimal"
                   href={`/nos-activites/${activity.slug}/`}
-                  style={{ height: "100%" }}
                 >
                   <div className="expertise-card-img" style={{ height: "280px" }}>
                     <Image
@@ -44,11 +43,10 @@ export function ActivitiesPage() {
                       sizes="(max-width: 860px) 100vw, 48vw"
                     />
                   </div>
-                  <div className="expertise-card-body" style={{ padding: "24px" }}>
-                    <h3 style={{ fontSize: "20px" }}>{activity.title}</h3>
-                    <p>{activity.teaser}</p>
-                    <span className="expertise-card-more">
-                      En savoir plus <ArrowRight size={14} aria-hidden="true" />
+                  <div className="minimal-card-bar">
+                    <h3 style={{ fontSize: "19px" }}>{activity.title}</h3>
+                    <span className="minimal-card-arrow" aria-hidden="true">
+                      <ArrowUpRight size={17} />
                     </span>
                   </div>
                 </Link>

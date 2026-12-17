@@ -3521,3 +3521,134 @@ textarea:focus-visible {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Ultra-Minimalist Card Footer Bar (Bold Title + Side Arrow Only)
+   ========================================================================== */
+
+.expertise-card-minimal .expertise-card-img {
+  height: 220px;
+}
+
+.minimal-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.minimal-card-bar h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--brown-deep);
+  line-height: 1.3;
+  transition: color 180ms ease;
+}
+
+.minimal-card-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--gold-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.expertise-card:hover .minimal-card-bar h3,
+.history-card:hover .minimal-card-bar h3 {
+  color: var(--gold-dark);
+}
+
+.expertise-card:hover .minimal-card-arrow,
+.history-card:hover .minimal-card-arrow {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   Harmonized "Depuis 2001" Activities Statement
+   ========================================================================== */
+
+.activities-heritage {
+  display: grid;
+  grid-template-columns: auto 1px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3.6vw, 48px);
+  margin-bottom: 48px;
+  padding-block: 8px 12px;
+}
+
+.activities-heritage-year {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  user-select: none;
+}
+
+.activities-heritage-label {
+  margin-bottom: 4px;
+  color: var(--gold-dark);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.activities-heritage-num {
+  font-family: var(--font-heading);
+  font-size: clamp(64px, 7.2vw, 108px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  color: rgba(194, 142, 44, 0.34);
+}
+
+.activities-heritage-divider {
+  width: 1px;
+  height: 78px;
+  background: var(--line);
+}
+
+.activities-heritage-text {
+  max-width: 680px;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+  color: var(--brown-deep);
+}
+
+.activities-heritage-text strong {
+  font-weight: 600;
+  color: var(--brown-deep);
+}
+
+.activities-heritage-text strong:first-of-type {
+  color: var(--gold-dark);
+}
+
+@media (max-width: 780px) {
+  .activities-heritage {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .activities-heritage-divider {
+    display: none;
+  }
+}
