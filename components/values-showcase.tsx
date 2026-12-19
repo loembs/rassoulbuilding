@@ -6,20 +6,20 @@ import { brandValues } from "@/lib/site-content"
 
 const valueTextures = [
   {
-    src: "/images/realisation-terrasse.png",
-    alt: "Terrasse architecturale livrée à Dakar",
+    src: "/images/hero-syndic.png",
+    alt: "Ensemble résidentiel contemporain de haut standing en blanc, bois et marron",
   },
   {
-    src: "/images/realisation-salon.png",
-    alt: "Salon en marbre veiné et claustra bois à Dakar",
+    src: "/images/promotion.webp",
+    alt: "Architecture résidentielle contemporaine vitrée au bord d’une piscine miroir",
   },
   {
-    src: "/images/realisation-cuisine.png",
-    alt: "Cuisine contemporaine en granit noir et marbre",
+    src: "/images/residence-interior.jpg",
+    alt: "Salon contemporain prestigieux en bois noyer et suspension dorée",
   },
   {
     src: "/images/residence-detail.jpg",
-    alt: "Espace d’accueil en bois noyer et marbre",
+    alt: "Espace de réception ONYX by RASSOUL en bois noyer et marbre rétroéclairé",
   },
 ] as const
 
