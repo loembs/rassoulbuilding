@@ -99,8 +99,8 @@ export function ActivityDetailPage({ activity }: { activity: Activity }) {
           <aside className="activity-sidebar-card">
             <div className="activity-sidebar-img">
               <Image
-                src={activity.slug === "second-oeuvre" ? "/images/realisation-cuisine.png" : activity.image}
-                alt={activity.imageAlt}
+                src={activity.slug === "second-oeuvre" ? "/images/second-oeuvre-1.jpg" : activity.image}
+                alt={activity.slug === "second-oeuvre" ? "Cuisine équipée en U et marbre Calacatta réalisée par RASSOUL Building" : activity.imageAlt}
                 fill
                 sizes="(max-width: 860px) 100vw, 35vw"
               />

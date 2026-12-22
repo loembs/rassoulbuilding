@@ -42,8 +42,8 @@ export function VisionPage() {
           <Reveal variant="scale">
             <div className="detail-media">
               <Image
-                src="/images/realisation-cuisine.png"
-                alt="Finitions intérieures livrées par RASSOUL Building à Dakar"
+                src="/images/second-oeuvre-2.jpg"
+                alt="Finitions intérieures haut de gamme livrées par RASSOUL Building à Dakar"
                 fill
                 sizes="(max-width: 860px) 100vw, 48vw"
               />
